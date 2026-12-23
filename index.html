@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR & Payroll Portal - Indo Phytochem Pharmaceuticals</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #222;
+    margin: 0;
+    padding: 0;
+  }
+  /* App Shell */
+  .app-header {
+    background-color: #1f4e79;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .app-header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .app-header span {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+  .nav-tabs {
+    background: #fff;
+    border-bottom: 1px solid #d9d9d9;
+    display: flex;
+    padding: 0 20px;
+    gap: 6px;
+  }
+  .nav-tab {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-tab:hover {
+    color: #1f4e79;
+  }
+  .nav-tab.active {
+    color: #1f4e79;
+    border-bottom-color: #1f4e79;
+    font-weight: 600;
+  }
+  .main-container {
+    max-width: 1050px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .tab-pane {
+    display: none;
+  }
+  .tab-pane.active {
+    display: block;
+  }
+  .card {
+    background: #fff;
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #1f4e79;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .form-group label {
+    font-size: 12px;
+    color: #444;
+    font-weight: 600;
+  }
+  .form-group input, .form-group select {
+    padding: 7px 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .btn {
+    padding: 8px 16px;
+    background-color: #1f4e79;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background-color: #163a5c;
+  }
+  .btn-success {
+    background-color: #2e7d32;
+  }
+  .btn-success:hover {
+    background-color: #1b5e20;
+  }
+  .btn-outline {
+    background: #fff;
+    color: #1f4e79;
+    border: 1px solid #1f4e79;
+  }
+  .btn-outline:hover {
+    background: #eef4fa;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  /* Attendance Table */
+  .att-summary {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: #f4f7fb;
+    border: 1px solid #d6e2f0;
+    border-radius: 5px;
+    padding: 10px 16px;
+    min-width: 120px;
+    text-align: center;
+  }
+  .stat-box .val {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1f4e79;
+  }
+  .stat-box .lbl {
+    font-size: 11px;
+    color: #555;
+    margin-top: 2px;
+  }
+  .att-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    gap: 6px;
+  }
+  .day-cell {
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    padding: 6px 4px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+  }
+  .day-cell .d-num {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 3px;
+  }
+  .day-cell .d-status {
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .status-P { background: #e8f5e9; border-color: #81c784; color: #1b5e20; }
+  .status-A { background: #ffebee; border-color: #e57373; color: #b71c1c; }
+  .status-H { background: #fff8e1; border-color: #ffd54f; color: #e65100; }
+  .status-L { background: #e3f2fd; border-color: #64b5f6; color: #0d47a1; }
+
+  /* Payslip Design (Half A4 / 1 Page Portrait) */
+  .payslip-preview-outer {
+    display: flex;
+    justify-content: center;
+    background: #e9ecef;
+    padding: 18px;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  .page-wrapper {
+    background: #fff;
+    padding: 14px 16px;
+    width: 190mm;
+    max-width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    font-family: "Times New Roman", Times, serif;
+    color: #000;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .payslip-container {
+    width: 100%;
+    border: 1.5px solid #000;
+    background: #fff;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .ps-header {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px 2px 12px;
+  }
+  .logo-box {
+    width: 120px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .logo-leaf {
+    display: inline-block;
+    width: 9px;
+    height: 12px;
+    background: #6b8e23;
+    border-radius: 0 10px 0 10px;
+    transform: rotate(-10deg);
+    margin-bottom: 1px;
+  }
+  .logo-text {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #9e6b4f;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-family: Arial, sans-serif;
+    font-size: 7.5px;
+    color: #6b8e23;
+    letter-spacing: 0.5px;
+    padding-left: 24px;
+    margin-top: 1px;
+  }
+  .company-info {
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 120px;
+  }
+  .company-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 2px 0;
+    letter-spacing: 0.2px;
+  }
+  .company-address {
+    font-size: 10.5px;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .payslip-title {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: bold;
+    padding: 3px 0 5px 0;
+    margin: 0;
+  }
+  .ps-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .details-table {
+    border-top: 1px solid #000;
+    border-bottom: 1.5px solid #000;
+  }
+  .details-table td {
+    padding: 1.5px 6px;
+    vertical-align: top;
+  }
+  .border-right {
+    border-right: 1px solid #000;
+  }
+  .label-col {
+    width: 22%;
+  }
+  .val-col {
+    width: 28%;
+  }
+  .salary-table th {
+    border-bottom: 1px solid #000;
+    padding: 3px 6px;
+    font-weight: bold;
+    font-size: 11px;
+  }
+  .salary-table td {
+    padding: 2px 6px;
+    vertical-align: top;
+  }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .totals-row td {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 3px 6px;
+    font-weight: bold;
+  }
+  .net-pay-section {
+    padding: 6px 8px 8px 8px;
+  }
+  .net-pay-row {
+    display: flex;
+    align-items: center;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .net-pay-label {
+    width: 35%;
+  }
+  .net-pay-amount {
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .net-pay-words {
+    font-style: italic;
+    font-size: 11px;
+  }
+  .footer-note {
+    text-align: center;
+    font-style: italic;
+    font-size: 10px;
+    margin-top: 6px;
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  /* Print Rules: Print ONLY the Half-A4 Payslip cleanly on 1 page */
+  @media print {
+    html, body {
+      width: 210mm;
+      height: auto;
+      background: #fff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .app-header, .nav-tabs, .toolbar, #tab-attendance, #tab-employee, #tab-salary {
+      display: none !important;
+    }
+    .main-container {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #tab-payslip {
+      display: block !important;
+    }
+    .payslip-preview-outer {
+      background: #fff !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+    .page-wrapper {
+      width: 100%;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div>
+    <h1>Indo Phytochem Pharmaceuticals — HR & Payroll App</h1>
+    <span>Attendance Tracker • Employee Profile • Salary Calculator • Half-A4 Payslip</span>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchTab('attendance', this)">1. Attendance</button>
+  <button class="nav-tab" onclick="switchTab('employee', this)">2. Employee Details</button>
+  <button class="nav-tab" onclick="switchTab('salary', this)">3. Salary Setup</button>
+  <button class="nav-tab" onclick="switchTab('payslip', this)">4. Payslip (Half A4)</button>
+</div>
+
+<div class="main-container">
+
+  <!-- TAB 1: ATTENDANCE -->
+  <div id="tab-attendance" class="tab-pane active">
+    <div class="card">
+      <h2>Monthly Attendance Tracker</h2>
+      <div class="toolbar">
+        <div class="form-group" style="flex-direction:row; align-items:center; gap:8px;">
+          <label>Month:</label>
+          <select id="att-month" onchange="onMonthChange()">
+            <option value="Nov 2026" data-days="30" selected>Nov 2026 (30 Days)</option>
+            <option value="Dec 2026" data-days="31">Dec 2026 (31 Days)</option>
+            <option value="Jan 2027" data-days="31">Jan 2027 (31 Days)</option>
+            <option value="Feb 2027" data-days="28">Feb 2027 (28 Days)</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" onclick="markAll('P')">Mark All Present (P)</button>
+        <button class="btn btn-success" onclick="applyAndOpenPayslip()">Sync to Payslip & View &rarr;</button>
+      </div>
+      <p style="font-size:12px; color:#555; margin:0 0 12px 0;">
+        Click any date box to cycle: <b>P</b> (Present = 1) &rarr; <b>A</b> (Absent/LOP = 0) &rarr; <b>H</b> (Half Day = 0.5) &rarr; <b>L</b> (Paid Leave = 1)
+      </p>
+      <div class="att-summary">
+        <div class="stat-box"><div class="val" id="stat-total">30</div><div class="lbl">Days In Month</div></div>
+        <div class="stat-box"><div class="val" id="stat-effective">30</div><div class="lbl">Effective Work Days</div></div>
+        <div class="stat-box"><div class="val" id="stat-lop">0</div><div class="lbl">LOP (Absent)</div></div>
+        <div class="stat-box"><div class="val" id="stat-present">30</div><div class="lbl">Present (P)</div></div>
+        <div class="stat-box"><div class="val" id="stat-half">0</div><div class="lbl">Half Day (H)</div></div>
+        <div class="stat-box"><div class="val" id="stat-leave">0</div><div class="lbl">Paid Leave (L)</div></div>
+      </div>
+      <div class="att-grid" id="att-grid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: EMPLOYEE DETAILS -->
+  <div id="tab-employee" class="tab-pane">
+    <div class="card">
+      <h2>Employee Profile Details</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>Name</label><input type="text" id="emp-name" value="Vishal Rana" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Join Date</label><input type="text" id="emp-join" value="11 Feb 2026" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Designation</label><input type="text" id="emp-desig" value="Senior Assistant" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Department</label><input type="text" id="emp-dept" value="Store" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Location</label><input type="text" id="emp-loc" value="Kala Amb" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Bank Name</label><input type="text" id="emp-bank" value="State Bank of India" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Bank Account No.</label><input type="text" id="emp-acc" value="" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>PF No.</label><input type="text" id="emp-pfno" value="101292913534" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>PF UAN</label><input type="text" id="emp-uan" value="101292913534" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>ESI No.</label><input type="text" id="emp-esi" value="1214611035" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>PAN No.</label><input type="text" id="emp-pan" value="" oninput="updatePayslip()"></div>
+      </div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-success" onclick="switchTabById('payslip')">Save & Open Payslip &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SALARY SETUP -->
+  <div id="tab-salary" class="tab-pane">
+    <div class="card">
+      <h2>Master Salary & Deductions</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>Basic (Master ₹)</label><input type="number" id="sal-basic" value="13000" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>HRA (Master ₹)</label><input type="number" id="sal-hra" value="6200" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Conveyance (Master ₹)</label><input type="number" id="sal-conv" value="5000" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>Flexy Allowance (Master ₹)</label><input type="number" id="sal-flexy" value="504" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>PF Deduction (₹)</label><input type="number" id="ded-pf" value="1800" oninput="updatePayslip()"></div>
+        <div class="form-group"><label>ESIC Deduction (₹)</label><input type="number" id="ded-esic" value="134" oninput="updatePayslip()"></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="font-size:13px; cursor:pointer;">
+          <input type="checkbox" id="chk-prorate" checked onchange="updatePayslip()">
+          Auto-calculate Earned Amount based on Attendance (Effective Work Days / Days In Month)
+        </label>
+      </div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-success" onclick="switchTabById('payslip')">Update & View Payslip &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PAYSLIP (HALF A4 DESIGN) -->
+  <div id="tab-payslip" class="tab-pane">
+    <div class="toolbar">
+      <button class="btn" onclick="window.print()">Print / Save as PDF (Half A4)</button>
+      <button class="btn btn-outline" onclick="switchTabById('attendance')">&larr; Edit Attendance</button>
+    </div>
+
+    <div class="payslip-preview-outer">
+      <div class="page-wrapper">
+        <div class="payslip-container">
+          <!-- Header -->
+          <div class="ps-header">
+            <div class="logo-box">
+              <div class="logo-leaf"></div>
+              <div class="logo-text">IndoHerbal<sup style="font-size:7px;">&reg;</sup></div>
+              <div class="logo-sub">Extractions</div>
+            </div>
+            <div class="company-info">
+              <h1 class="company-name">Indo Phytochem Pharmaceuticals</h1>
+              <p class="company-address">
+                Khairi Mirpur Gurudwara Road, Kala Amb Industrial Area, Dist. Sirmaur, Himachal Pradesh<br>
+                173030
+              </p>
+            </div>
+          </div>
+
+          <div class="payslip-title" id="ps-title">Payslip for the month of Nov 2026</div>
+
+          <!-- Employee Details -->
+          <table class="ps-table details-table">
+            <tr>
+              <td class="label-col">Name:</td>
+              <td class="val-col border-right" id="ps-name">Vishal Rana</td>
+              <td class="label-col">Bank Name:</td>
+              <td class="val-col" id="ps-bank">State Bank of India</td>
+            </tr>
+            <tr>
+              <td class="label-col">Join Date:</td>
+              <td class="val-col border-right" id="ps-join">11 Feb 2026</td>
+              <td class="label-col">Bank Account No.:</td>
+              <td class="val-col" id="ps-acc"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Designation:</td>
+              <td class="val-col border-right" id="ps-desig">Senior Assistant</td>
+              <td class="label-col">PF No.:</td>
+              <td class="val-col" id="ps-pfno">101292913534</td>
+            </tr>
+            <tr>
+              <td class="label-col">Department:</td>
+              <td class="val-col border-right" id="ps-dept">Store</td>
+              <td class="label-col">PF UAN:</td>
+              <td class="val-col" id="ps-uan">101292913534</td>
+            </tr>
+            <tr>
+              <td class="label-col">Location:</td>
+              <td class="val-col border-right" id="ps-loc">Kala Amb</td>
+              <td class="label-col">ESI No.:</td>
+              <td class="val-col" id="ps-esi">1214611035</td>
+            </tr>
+            <tr>
+              <td class="label-col">Effective Work Days:</td>
+              <td class="val-col border-right" id="ps-eff">30</td>
+              <td class="label-col">PAN No.:</td>
+              <td class="val-col" id="ps-pan"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Days In Month:</td>
+              <td class="val-col border-right" id="ps-days">30</td>
+              <td class="label-col">LOP:</td>
+              <td class="val-col" id="ps-lop">0</td>
+            </tr>
+          </table>
+
+          <!-- Earnings and Deductions -->
+          <table class="ps-table salary-table">
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 26%;">Earnings</th>
+                <th class="text-right" style="width: 12%;">Master</th>
+                <th class="text-right border-right" style="width: 12%;">Amount</th>
+                <th class="text-center" style="width: 36%;">Deductions</th>
+                <th class="text-right" style="width: 14%;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Basic</td>
+                <td class="text-right" id="m-basic">13000</td>
+                <td class="text-right border-right" id="e-basic">13,000.00</td>
+                <td>PF</td>
+                <td class="text-right" id="d-pf">1,800.00</td>
+              </tr>
+              <tr>
+                <td>HRA</td>
+                <td class="text-right" id="m-hra">6200</td>
+                <td class="text-right border-right" id="e-hra">6,200.00</td>
+                <td>ESIC</td>
+                <td class="text-right" id="d-esic">134.00</td>
+              </tr>
+              <tr>
+                <td>Conveyance</td>
+                <td class="text-right" id="m-conv">5000</td>
+                <td class="text-right border-right" id="e-conv">5,000.00</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td style="padding-bottom: 5px;">Flexy Allowance</td>
+                <td class="text-right" style="padding-bottom: 5px;" id="m-flexy">504</td>
+                <td class="text-right border-right" style="padding-bottom: 5px;" id="e-flexy">504.00</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr class="totals-row">
+                <td>Total Earnings</td>
+                <td class="text-right" id="m-total">24,704.00</td>
+                <td class="text-right border-right" id="e-total">24,704.00</td>
+                <td>Total Deductions</td>
+                <td class="text-right" id="d-total">1,934.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Net Pay -->
+          <div class="net-pay-section">
+            <div class="net-pay-row">
+              <div class="net-pay-label">Net Pay for the Month</div>
+              <div class="net-pay-amount" id="ps-netpay">22770</div>
+            </div>
+            <div class="net-pay-words" id="ps-networds">
+              (Rupees Twenty Two Thousand Seven Hundred Seventy Only)
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          This is a system generated payslip and does not require signature.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let attendance = [];
+  const statusOrder = ['P', 'A', 'H', 'L'];
+
+  function switchTab(id, el) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+    if (id === 'payslip') updatePayslip();
+  }
+
+  function switchTabById(id) {
+    const btns = document.querySelectorAll('.nav-tab');
+    const map = { attendance: 0, employee: 1, salary: 2, payslip: 3 };
+    switchTab(id, btns[map[id]]);
+  }
+
+  function getSelectedMonthInfo() {
+    const sel = document.getElementById('att-month');
+    const opt = sel.options[sel.selectedIndex];
+    return {
+      label: sel.value,
+      days: parseInt(opt.getAttribute('data-days'), 10)
+    };
+  }
+
+  function initAttendance() {
+    const info = getSelectedMonthInfo();
+    attendance = new Array(info.days).fill('P');
+    renderAttendance();
+    updatePayslip();
+  }
+
+  function onMonthChange() {
+    initAttendance();
+  }
+
+  function markAll(status) {
+    attendance = attendance.map(() => status);
+    renderAttendance();
+    updatePayslip();
+  }
+
+  function toggleDay(idx) {
+    const cur = attendance[idx];
+    const next = statusOrder[(statusOrder.indexOf(cur) + 1) % statusOrder.length];
+    attendance[idx] = next;
+    renderAttendance();
+    updatePayslip();
+  }
+
+  function calcAttendanceStats() {
+    const total = attendance.length;
+    let p = 0, a = 0, h = 0, l = 0;
+    attendance.forEach(s => {
+      if (s === 'P') p++;
+      else if (s === 'A') a++;
+      else if (s === 'H') h++;
+      else if (s === 'L') l++;
+    });
+    const effective = p + l + (h * 0.5);
+    const lop = total - effective;
+    return { total, p, a, h, l, effective, lop };
+  }
+
+  function renderAttendance() {
+    const grid = document.getElementById('att-grid');
+    grid.innerHTML = '';
+    attendance.forEach((status, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'day-cell status-' + status;
+      cell.onclick = () => toggleDay(i);
+      cell.innerHTML = `<div class="d-num">Day ${i + 1}</div><div class="d-status">${status}</div>`;
+      grid.appendChild(cell);
+    });
+    const st = calcAttendanceStats();
+    document.getElementById('stat-total').textContent = st.total;
+    document.getElementById('stat-effective').textContent = st.effective;
+    document.getElementById('stat-lop').textContent = st.lop;
+    document.getElementById('stat-present').textContent = st.p;
+    document.getElementById('stat-half').textContent = st.h;
+    document.getElementById('stat-leave').textContent = st.l;
+  }
+
+  function fmt(num) {
+    return num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function numberToWordsINR(num) {
+    num = Math.round(num);
+    if (num === 0) return 'Zero';
+    const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+      'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+    function inWords(n) {
+      if (n < 20) return a[n];
+      if (n < 100) return b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+      if (n < 1000) return a[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + inWords(n % 100) : '');
+      if (n < 100000) return inWords(Math.floor(n / 1000)) + ' Thousand' + (n % 1000 ? ' ' + inWords(n % 1000) : '');
+      if (n < 10000000) return inWords(Math.floor(n / 100000)) + ' Lakh' + (n % 100000 ? ' ' + inWords(n % 100000) : '');
+      return inWords(Math.floor(n / 10000000)) + ' Crore' + (n % 10000000 ? ' ' + inWords(n % 10000000) : '');
+    }
+    return inWords(num).trim();
+  }
+
+  function updatePayslip() {
+    const info = getSelectedMonthInfo();
+    const st = calcAttendanceStats();
+
+    document.getElementById('ps-title').textContent = 'Payslip for the month of ' + info.label;
+    document.getElementById('ps-name').textContent = document.getElementById('emp-name').value;
+    document.getElementById('ps-join').textContent = document.getElementById('emp-join').value;
+    document.getElementById('ps-desig').textContent = document.getElementById('emp-desig').value;
+    document.getElementById('ps-dept').textContent = document.getElementById('emp-dept').value;
+    document.getElementById('ps-loc').textContent = document.getElementById('emp-loc').value;
+    document.getElementById('ps-bank').textContent = document.getElementById('emp-bank').value;
+    document.getElementById('ps-acc').textContent = document.getElementById('emp-acc').value;
+    document.getElementById('ps-pfno').textContent = document.getElementById('emp-pfno').value;
+    document.getElementById('ps-uan').textContent = document.getElementById('emp-uan').value;
+    document.getElementById('ps-esi').textContent = document.getElementById('emp-esi').value;
+    document.getElementById('ps-pan').textContent = document.getElementById('emp-pan').value;
+
+    document.getElementById('ps-eff').textContent = st.effective;
+    document.getElementById('ps-days').textContent = st.total;
+    document.getElementById('ps-lop').textContent = st.lop;
+
+    const prorate = document.getElementById('chk-prorate').checked;
+    const factor = prorate && st.total > 0 ? (st.effective / st.total) : 1;
+
+    const mBasic = parseFloat(document.getElementById('sal-basic').value) || 0;
+    const mHra = parseFloat(document.getElementById('sal-hra').value) || 0;
+    const mConv = parseFloat(document.getElementById('sal-conv').value) || 0;
+    const mFlexy = parseFloat(document.getElementById('sal-flexy').value) || 0;
+    const mTotal = mBasic + mHra + mConv + mFlexy;
+
+    const eBasic = Math.round(mBasic * factor);
+    const eHra = Math.round(mHra * factor);
+    const eConv = Math.round(mConv * factor);
+    const eFlexy = Math.round(mFlexy * factor);
+    const eTotal = eBasic + eHra + eConv + eFlexy;
+
+    const dPf = parseFloat(document.getElementById('ded-pf').value) || 0;
+    const dEsic = parseFloat(document.getElementById('ded-esic').value) || 0;
+    const dTotal = dPf + dEsic;
+
+    const netPay = Math.max(0, Math.round(eTotal - dTotal));
+
+    document.getElementById('m-basic').textContent = mBasic;
+    document.getElementById('m-hra').textContent = mHra;
+    document.getElementById('m-conv').textContent = mConv;
+    document.getElementById('m-flexy').textContent = mFlexy;
+    document.getElementById('m-total').textContent = fmt(mTotal);
+
+    document.getElementById('e-basic').textContent = fmt(eBasic);
+    document.getElementById('e-hra').textContent = fmt(eHra);
+    document.getElementById('e-conv').textContent = fmt(eConv);
+    document.getElementById('e-flexy').textContent = fmt(eFlexy);
+    document.getElementById('e-total').textContent = fmt(eTotal);
+
+    document.getElementById('d-pf').textContent = fmt(dPf);
+    document.getElementById('d-esic').textContent = fmt(dEsic);
+    document.getElementById('d-total').textContent = fmt(dTotal);
+
+    document.getElementById('ps-netpay').textContent = netPay;
+    document.getElementById('ps-networds').textContent = '(Rupees ' + numberToWordsINR(netPay) + ' Only)';
+  }
+
+  function applyAndOpenPayslip() {
+    updatePayslip();
+    switchTabById('payslip');
+  }
+
+  initAttendance();
+</script>
+</body>
+</html>
