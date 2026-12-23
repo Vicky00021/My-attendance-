@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payslip - Indo Phytochem Pharmaceuticals</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #f4f4f4;
+    color: #000000;
+    margin: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .toolbar {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    padding: 8px 16px;
+    background-color: #1f4e79;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background-color: #163a5c;
+  }
+  .page-wrapper {
+    background: #fff;
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 960px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .payslip-container {
+    width: 100%;
+    border: 1.5px solid #000;
+    background: #fff;
+  }
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    padding: 12px 18px 6px 18px;
+  }
+  .logo-box {
+    width: 165px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .logo-leaf {
+    display: inline-block;
+    width: 12px;
+    height: 16px;
+    background: #6b8e23;
+    border-radius: 0 12px 0 12px;
+    transform: rotate(-10deg);
+    margin-bottom: 1px;
+  }
+  .logo-text {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #9e6b4f;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    color: #6b8e23;
+    letter-spacing: 0.6px;
+    padding-left: 34px;
+    margin-top: 1px;
+  }
+  .company-info {
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 165px;
+  }
+  .company-name {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.3px;
+  }
+  .company-address {
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .payslip-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 6px 0 10px 0;
+    margin: 0;
+  }
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .details-table {
+    border-top: 1px solid #000;
+    border-bottom: 1.5px solid #000;
+  }
+  .details-table td {
+    padding: 2.5px 8px;
+    vertical-align: top;
+  }
+  .border-right {
+    border-right: 1px solid #000;
+  }
+  .label-col {
+    width: 20%;
+    font-weight: normal;
+  }
+  .val-col {
+    width: 30%;
+  }
+  /* Earnings & Deductions */
+  .salary-table th {
+    border-bottom: 1px solid #000;
+    padding: 5px 8px;
+    font-weight: bold;
+    font-size: 13.5px;
+  }
+  .salary-table td {
+    padding: 3px 8px;
+    vertical-align: top;
+  }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .totals-row td {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 5px 8px;
+  }
+  /* Net Pay */
+  .net-pay-section {
+    padding: 12px 10px 16px 10px;
+  }
+  .net-pay-row {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .net-pay-label {
+    width: 35%;
+  }
+  .net-pay-amount {
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .net-pay-words {
+    font-style: italic;
+    font-size: 14px;
+  }
+  /* Footer */
+  .footer-note {
+    text-align: center;
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .toolbar {
+      display: none;
+    }
+    .page-wrapper {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="page-wrapper">
+  <div class="payslip-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-box">
+        <div class="logo-leaf"></div>
+        <div class="logo-text">IndoHerbal<sup style="font-size:9px;">&reg;</sup></div>
+        <div class="logo-sub">Extractions</div>
+      </div>
+      <div class="company-info">
+        <h1 class="company-name">Indo Phytochem Pharmaceuticals</h1>
+        <p class="company-address">
+          Khairi Mirpur Gurudwara Road, Kala Amb Industrial Area, Dist. Sirmaur, Himachal Pradesh<br>
+          173030
+        </p>
+      </div>
+    </div>
+
+    <div class="payslip-title" contenteditable="true">Payslip for the month of Nov 2026</div>
+
+    <!-- Employee Details -->
+    <table class="details-table">
+      <tr>
+        <td class="label-col">Name:</td>
+        <td class="val-col border-right" contenteditable="true">Vishal Rana</td>
+        <td class="label-col">Bank Name:</td>
+        <td class="val-col" contenteditable="true">State Bank of India</td>
+      </tr>
+      <tr>
+        <td class="label-col">Join Date:</td>
+        <td class="val-col border-right" contenteditable="true">11 Feb 2026</td>
+        <td class="label-col">Bank Account No.:</td>
+        <td class="val-col" contenteditable="true"></td>
+      </tr>
+      <tr>
+        <td class="label-col">Designation:</td>
+        <td class="val-col border-right" contenteditable="true">Senior Assistant</td>
+        <td class="label-col">PF No.:</td>
+        <td class="val-col" contenteditable="true">101292913534</td>
+      </tr>
+      <tr>
+        <td class="label-col">Department:</td>
+        <td class="val-col border-right" contenteditable="true">Store</td>
+        <td class="label-col">PF UAN:</td>
+        <td class="val-col" contenteditable="true">101292913534</td>
+      </tr>
+      <tr>
+        <td class="label-col">Location:</td>
+        <td class="val-col border-right" contenteditable="true">Kala Amb</td>
+        <td class="label-col">ESI No.:</td>
+        <td class="val-col" contenteditable="true">1214611035</td>
+      </tr>
+      <tr>
+        <td class="label-col">Effective Work Days:</td>
+        <td class="val-col border-right" contenteditable="true">30</td>
+        <td class="label-col">PAN No.:</td>
+        <td class="val-col" contenteditable="true"></td>
+      </tr>
+      <tr>
+        <td class="label-col">Days In Month:</td>
+        <td class="val-col border-right" contenteditable="true">30</td>
+        <td class="label-col">LOP:</td>
+        <td class="val-col" contenteditable="true">0</td>
+      </tr>
+    </table>
+
+    <!-- Earnings and Deductions -->
+    <table class="salary-table">
+      <thead>
+        <tr>
+          <th class="text-center" style="width: 26%;">Earnings</th>
+          <th class="text-right" style="width: 12%;">Master</th>
+          <th class="text-right border-right" style="width: 12%;">Amount</th>
+          <th class="text-center" style="width: 36%;">Deductions</th>
+          <th class="text-right" style="width: 14%;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Basic</td>
+          <td class="text-right" contenteditable="true">13000</td>
+          <td class="text-right border-right" contenteditable="true">13,000.00</td>
+          <td>PF</td>
+          <td class="text-right" contenteditable="true">1,800.00</td>
+        </tr>
+        <tr>
+          <td>HRA</td>
+          <td class="text-right" contenteditable="true">6200</td>
+          <td class="text-right border-right" contenteditable="true">6,200.00</td>
+          <td>ESIC</td>
+          <td class="text-right" contenteditable="true">134.00</td>
+        </tr>
+        <tr>
+          <td>Conveyance</td>
+          <td class="text-right" contenteditable="true">5000</td>
+          <td class="text-right border-right" contenteditable="true">5,000.00</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 10px;">Flexy Allowance</td>
+          <td class="text-right" style="padding-bottom: 10px;" contenteditable="true">504</td>
+          <td class="text-right border-right" style="padding-bottom: 10px;" contenteditable="true">504.00</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr class="totals-row">
+          <td>Total Earnings</td>
+          <td class="text-right" contenteditable="true">24,704.00</td>
+          <td class="text-right border-right" contenteditable="true">24,704.00</td>
+          <td>Total Deductions</td>
+          <td class="text-right" contenteditable="true">1,934.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Net Pay -->
+    <div class="net-pay-section">
+      <div class="net-pay-row">
+        <div class="net-pay-label">Net Pay for the Month</div>
+        <div class="net-pay-amount" contenteditable="true">22770</div>
+      </div>
+      <div class="net-pay-words" contenteditable="true">
+        (Rupees Twenty Two Thousand Seven Hundred Seventy Only)
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    This is a system generated payslip and does not require signature.
+  </div>
+</div>
+
+</body>
+</html>
